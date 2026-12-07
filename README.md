@@ -1,123 +1,90 @@
-Toy Store Financial Performance Analysis | Power BI
-Project Overview
+# Toy Store Sales Dashboard
 
-This project analyzes toy store sales and inventory data using Microsoft Power BI to evaluate financial performance, profitability, revenue trends, and operational efficiency.
-
-The objective is to transform raw business data into meaningful financial insights through interactive dashboards, financial KPIs, and DAX calculations to support data-driven business decisions.
-
-Tools & Technologies
-Microsoft Power BI
-Power Query
-DAX (Data Analysis Expressions)
-Financial Analysis & Business Questions
-
-The project addresses 15 business questions across five key areas:
-
-1. Financial Performance Analysis (Q1–Q4)
-What is the total revenue generated across all stores and products?
-What is the total cost of products sold?
-What is the total profit earned?
-What is the overall profit margin?
-
-Approach: Created DAX calculated columns for Revenue, Cost, and Profit, along with a dynamic Profit Margin measure.
-
-dax
-Profit Margin =
-DIVIDE(
-    [Total Profit],
-    [Total Revenue]
-)
+A Power BI dashboard for a chain of toy stores in Mexico. It shows revenue, profit, growth and stock levels, and helps answer: how is the business doing, which stores and products perform best, and what needs restocking.
 
 
-Visualization: Financial KPI cards displaying Revenue, Cost, Profit, and Profit Margin.
+## Data
 
-2. Revenue Trends & Financial KPI Analysis (Q5–Q10)
-Analyzed revenue trends between 2022 and 2023.
-Evaluated performance against Revenue, Units Sold, and Profit KPI targets.
-Calculated Month-over-Month (MoM) revenue growth.
-Analyzed Quarter-over-Quarter (QoQ) revenue growth by store location.
+Mexico Toy Sales dataset from [Maven Analytics](https://mavenanalytics.io/data-playground/mexico-toy-sales).
 
-DAX – MoM Revenue Growth
+It has four CSV files and 18 columns in total. The sales file has 829,262 records covering 2022 and 2023.
 
-dax
+| File | Columns |
+|---|---|
+| sales.csv | Sales_ID, Date, Store_ID, Product_ID, Units |
+| stores.csv | Store_ID, Store_Name, Store_City, Store_Location, Store_Open_Date |
+| products.csv | Product_ID, Product_Name, Product_Category, Product_Cost, Product_Price |
+| inventory.csv | Store_ID, Product_ID, Stock_On_Hand |
+
+## Data preparation
+
+- Combined the four CSV files into one Excel file.
+- Checked every column in Power BI and fixed the data types.
+- Created a date table with Date, Year, Month Number, Month and Quarter.
+
+## Data model
+
+Four one-to-many relationships:
+
+- Stores to Sales on Store_ID
+- Products to Sales on Product_ID
+- Stores to Inventory on Store_ID
+- Products to Inventory on Product_ID
+
+The date table is used for the time charts.
+
+## Measures
+
+- **Revenue** = units sold × product price
+- **Cost** = units sold × product cost
+- **Profit** = revenue − cost
+- **Profit Margin** = total profit ÷ total revenue
+- **Previous Month Sales** = total revenue one month earlier
+- **MoM Growth %** = (total revenue − previous month sales) ÷ previous month sales
+
+```
 Previous Month Sales =
-CALCULATE(
-    [Total Revenue],
-    DATEADD('DateTable'[Date], -1, MONTH)
-)
+CALCULATE([Total Revenue], DATEADD('DateTable'[Date], -1, MONTH))
 
-dax
 MoM Growth % =
-DIVIDE(
-    [Total Revenue] - [Previous Month Sales],
-    [Previous Month Sales]
-)
+DIVIDE([Total Revenue] - [Previous Month Sales], [Previous Month Sales])
+```
 
+Using Quarter instead of Month in the chart gives quarter-over-quarter growth.
 
-Visualization: Line charts and KPI visuals.
+## Questions answered
 
-3. Store Financial Performance (Q11–Q13)
-Identified the top five stores by profit margin.
-Evaluated revenue performance across store locations.
-Compared revenue contributions across cities.
+| Question | Visual |
+|---|---|
+| Total revenue, profit, cost and profit margin | Cards |
+| How does revenue change over time? | Line chart, 2022 vs 2023 |
+| Are revenue, units sold and profit meeting targets? | KPI gauges |
+| Month-over-month growth | Column chart |
+| Quarterly growth by store location | Column chart |
+| Profit margin by store (top 5) | Area chart |
+| How does store location affect sales? | Pie chart |
+| Revenue by city | Column chart, highest first |
+| Profit margin by product | Treemap |
+| Which stores need urgent restocking? | Table of products with low stock |
 
-Visualizations: Area chart, pie chart, and column chart.
+## Report pages
 
-4. Product Profitability Analysis (Q14)
-Compared profit margins across individual products.
-Identified the most profitable products.
+1. **Dashboard**: all the main visuals on one page, with a fiscal year slicer
+2. **Cash Flow**: revenue, profit, cost, KPIs and growth, with year and quarter slicers
+3. **Stores and Product Analysis**: store, city, location and product views, with a store location slicer
 
-Visualization: Treemap.
+## How to open it
 
-5. Inventory & Working Capital Awareness (Q15)
-Identified products requiring urgent restocking.
-Applied a Stock on Hand filter of fewer than 10 units.
+1. Download `Toy_Store_Sales_Dashboard.pbix`.
+2. Open it in Power BI Desktop (free from Microsoft).
+3. Use the slicers to filter the pages.
 
-Visualization: Table highlighting low-stock products.
+## Tools
 
-Dashboard Preview
+Power BI Desktop, DAX, Excel
 
-!Toy Store Financial Dashboard
+## Author
 
-Key Financial Insights
-
-The analysis provides visibility into:
-
-Revenue, cost, profit, and profit margin.
-Monthly and quarterly revenue growth.
-Financial KPI performance.
-Profitability across stores and products.
-Revenue contributions by location.
-Inventory items requiring restocking.
-Business Recommendations
-Monitor profit margins to identify opportunities to improve profitability.
-Analyze revenue growth trends to support financial planning.
-Investigate underperforming stores and products.
-Monitor financial KPIs to evaluate business performance.
-Improve inventory planning by identifying low-stock products.
-Skills Demonstrated
-Financial Performance Analysis
-Revenue and Cost Analysis
-Profitability Analysis
-Financial KPI Monitoring
-Month-over-Month and Quarter-over-Quarter Analysis
-DAX Calculations
-Power Query
-Power BI Dashboard Development
-Data Visualization
-Business Intelligence
-Inventory Analysis
-Project Files
-Power BI Dashboard: Toy_Store_Sales_Analysis.pbix
-Dataset: toy_store_sales.csv
-Conclusion
-
-This project demonstrates the use of Power BI to evaluate financial performance, analyze revenue and cost trends, monitor profitability, and assess business KPIs.
-
-By combining financial analysis with interactive visualizations, the dashboard provides actionable insights to support business performance monitoring, profitability improvement, and informed financial decision-making.
-
-Author
-
-Your Name
-
-Aspiring Financial Analyst | Power BI | Excel | SQL | Financial Analysis
+May Hnin Khaing
+HDip Data Analytics, Dublin Business School
+GitHub: [add link] · LinkedIn: [add link]
