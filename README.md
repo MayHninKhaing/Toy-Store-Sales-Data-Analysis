@@ -79,11 +79,11 @@ Using Quarter instead of Month in the chart gives quarter-over-quarter growth.
 
 ## Stores and Product Analysis
 
-![Stores and Product Analysis](images/stores-and-products.png)
+![Stores and Product Analysis](https://github.com/MayHninKhaing/Toy-Store-Sales-Data-Analysis/blob/5d78140e3192349f29fdd9b505ba0531cc43f1b8/Store%20and%20Product%20Analysis.png)
+
 ## Dashboard
+
 ![Dashboard](https://github.com/MayHninKhaing/Toy-Store-Sales-Data-Analysis/blob/main/Toy%20Store%20Dashboard.png)
-
-
 
 ## How to open it
 
