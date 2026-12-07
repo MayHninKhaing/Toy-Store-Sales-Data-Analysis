@@ -73,7 +73,7 @@ Using Quarter instead of Month in the chart gives quarter-over-quarter growth.
 2. **Cash Flow**: revenue, profit, cost, KPIs and growth, with year and quarter slicers
 3. **Stores and Product Analysis**: store, city, location and product views, with a store location slicer
 
-![Dashboard]("G:\Toy Store Analysis Image\Toy Store Dashboard.png")
+![Dashboard](https://github.com/MayHninKhaing/Toy-Store-Sales-Data-Analysis/blob/main/Toy%20Store%20Dashboard.png)
 
 ![Cash Flow](images/cash-flow.png)
 
