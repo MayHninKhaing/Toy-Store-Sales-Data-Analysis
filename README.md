@@ -2,6 +2,17 @@
 
 A Power BI dashboard for a chain of toy stores in Mexico. It shows revenue, profit, growth and stock levels, and helps answer: how is the business doing, which stores and products perform best, and what needs restocking.
 
+## Dashboard
+
+![Dashboard](https://github.com/MayHninKhaing/Toy-Store-Sales-Data-Analysis/blob/main/Toy%20Store%20Dashboard.png)
+
+## Cash Flow Analysis
+
+![Cash Flow](https://github.com/MayHninKhaing/Toy-Store-Sales-Data-Analysis/blob/4548a4dc2fab983af6e42fd6379aba8ed7578a36/Cash%20Flow%20Analysis.png)
+
+## Stores and Product Analysis
+
+![Stores and Product Analysis](https://github.com/MayHninKhaing/Toy-Store-Sales-Data-Analysis/blob/5d78140e3192349f29fdd9b505ba0531cc43f1b8/Store%20and%20Product%20Analysis.png)
 
 ## Data
 
@@ -72,18 +83,6 @@ Using Quarter instead of Month in the chart gives quarter-over-quarter growth.
 1. **Dashboard**: all the main visuals on one page, with a fiscal year slicer
 2. **Cash Flow**: revenue, profit, cost, KPIs and growth, with year and quarter slicers
 3. **Stores and Product Analysis**: store, city, location and product views, with a store location slicer
-
-## Cash Flow Analysis
-
-![Cash Flow](https://github.com/MayHninKhaing/Toy-Store-Sales-Data-Analysis/blob/4548a4dc2fab983af6e42fd6379aba8ed7578a36/Cash%20Flow%20Analysis.png)
-
-## Stores and Product Analysis
-
-![Stores and Product Analysis](https://github.com/MayHninKhaing/Toy-Store-Sales-Data-Analysis/blob/5d78140e3192349f29fdd9b505ba0531cc43f1b8/Store%20and%20Product%20Analysis.png)
-
-## Dashboard
-
-![Dashboard](https://github.com/MayHninKhaing/Toy-Store-Sales-Data-Analysis/blob/main/Toy%20Store%20Dashboard.png)
 
 ## How to open it
 
