@@ -75,7 +75,7 @@ Using Quarter instead of Month in the chart gives quarter-over-quarter growth.
 
 ## Cash Flow Analysis
 
-![Cash Flow](Cash Flow Analysis.png)
+![Cash Flow](https://github.com/MayHninKhaing/Toy-Store-Sales-Data-Analysis/blob/4548a4dc2fab983af6e42fd6379aba8ed7578a36/Cash%20Flow%20Analysis.png)
 
 ## Stores and Product Analysis
 
